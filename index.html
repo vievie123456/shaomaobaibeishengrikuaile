@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>烧猫 生日快乐 · 全体群友致</title>
+<style>
+  :root{
+    --gold:#ffd86b;
+    --gold-2:#ff9a3c;
+    --pink:#ff7eb3;
+    --pink-2:#ff5e9a;
+    --purple:#8e6bff;
+    --purple-2:#6a3cff;
+    --cyan:#5be7ff;
+    --green:#9aff8e;
+    --red:#ff6b6b;
+    --bg-1:#1a0b2e;
+    --bg-2:#2d1b4e;
+    --bg-3:#0f0524;
+    --text:#fff5e6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    color:var(--text);
+    background:var(--bg-3);
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+  }
+  /* 动态多层渐变背景 —— 缓慢漂移的星云感 */
+  body::before{
+    content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(142,107,255,.22) 0%, transparent 45%),
+      radial-gradient(circle at 80% 60%, rgba(255,126,179,.2) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(91,231,255,.15) 0%, transparent 45%),
+      radial-gradient(circle at 30% 90%, rgba(255,216,107,.12) 0%, transparent 40%),
+      radial-gradient(circle at 70% 20%, rgba(255,94,154,.15) 0%, transparent 40%),
+      linear-gradient(180deg,#0f0524 0%,#1a0b2e 50%,#0f0524 100%);
+    animation:nebulaDrift 22s ease-in-out infinite alternate;
+  }
+  @keyframes nebulaDrift{
+    0%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(-3%,2%) scale(1.04)}
+    66%{transform:translate(2%,-2%) scale(1.02)}
+    100%{transform:translate(3%,1%) scale(1.06)}
+  }
+  /* 装饰性漂浮光斑 —— 增加纵深感 */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(255,216,107,.6), transparent),
+      radial-gradient(2px 2px at 70% 80%, rgba(255,126,179,.5), transparent),
+      radial-gradient(1.5px 1.5px at 40% 60%, rgba(91,231,255,.5), transparent),
+      radial-gradient(2px 2px at 85% 20%, rgba(255,216,107,.4), transparent),
+      radial-gradient(1.5px 1.5px at 10% 75%, rgba(142,107,255,.5), transparent);
+    background-size:600px 600px;
+    animation:starDrift 40s linear infinite;
+    opacity:.5;
+  }
+  @keyframes starDrift{
+    to{background-position:600px 600px}
+  }
+  /* 全局星空背景 */
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  /* 烟花画布 */
+  #fireworks{position:fixed;inset:0;z-index:5;pointer-events:none}
+  /* 彩带画布 */
+  #confetti{position:fixed;inset:0;z-index:4;pointer-events:none}
+
+  /* 入场遮罩 */
+  #entry{
+    position:fixed;inset:0;z-index:500;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at center, #2d1b4e 0%, #0f0524 100%);
+    cursor:pointer;text-align:center;padding:20px;
+    transition:opacity .9s ease, visibility .9s, transform .9s;
+  }
+  #entry.gone{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.05)}
+  #entry .gift{
+    width:160px;height:160px;margin-bottom:30px;position:relative;
+    animation:float 3s ease-in-out infinite;
+  }
+  #entry .gift::before,#entry .gift::after{
+    content:"";position:absolute;border-radius:10px;
+  }
+  #entry .gift::before{
+    width:110px;height:110px;left:25px;bottom:0;
+    background:linear-gradient(135deg,var(--pink),var(--pink-2));
+    box-shadow:0 10px 40px rgba(255,94,154,.55),inset 0 -6px 20px rgba(0,0,0,.2);
+  }
+  #entry .gift::after{
+    width:120px;height:22px;left:20px;bottom:86px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  }
+  #entry .bow{
+    position:absolute;width:42px;height:42px;left:59px;bottom:74px;
+    background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-2));
+    border-radius:50%;
+    box-shadow:0 0 30px var(--gold);
+    animation:pulse 1.5s ease-in-out infinite;
+  }
+  #entry .ribbonL,#entry .ribbonR{
+    position:absolute;width:46px;height:22px;bottom:86px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  }
+  #entry .ribbonL{left:28px;border-radius:50% 0 0 50%;transform:rotate(-18deg);transform-origin:100% 50%}
+  #entry .ribbonR{right:28px;border-radius:0 50% 50% 0;transform:rotate(18deg);transform-origin:0 50%}
+  #entry h1{
+    font-size:clamp(32px,8vw,64px);
+    background:linear-gradient(135deg,var(--gold),var(--pink),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:14px;font-weight:900;letter-spacing:3px;
+    filter:drop-shadow(0 0 40px rgba(255,216,107,.35));
+  }
+  #entry p{font-size:clamp(14px,4vw,18px);color:#c9b8e6;margin-bottom:6px;letter-spacing:1px}
+  #entry .tap{
+    margin-top:28px;padding:15px 40px;
+    border:2px solid var(--gold);border-radius:50px;
+    color:var(--gold);font-size:16px;letter-spacing:5px;
+    animation:tapGlow 2s ease-in-out infinite;
+  }
+  @keyframes tapGlow{
+    0%,100%{box-shadow:0 0 12px rgba(255,216,107,.3)}
+    50%{box-shadow:0 0 36px rgba(255,216,107,.9),0 0 72px rgba(255,216,107,.45)}
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+  /* ===== 主容器 ===== */
+  main{position:relative;z-index:10;max-width:1100px;margin:0 auto}
+  section{
+    min-height:100vh;padding:60px 18px 80px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;position:relative;
+    opacity:0;transform:translateY(60px);
+    transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);
+  }
+  section.reveal{opacity:1;transform:translateY(0)}
+
+  /* 章节通用装饰角 */
+  .sec-deco{
+    position:absolute;left:50%;top:14px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:6px;
+    color:var(--gold);opacity:.9;
+  }
+  .sec-deco::before,.sec-deco::after{
+    content:"";width:60px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .sec-title{
+    font-size:clamp(26px,6vw,44px);font-weight:900;text-align:center;letter-spacing:3px;
+    background:linear-gradient(135deg,#fff,var(--gold),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:8px;margin-top:20px;
+    filter:drop-shadow(0 0 25px rgba(255,158,60,.3));
+  }
+  .sec-sub{text-align:center;color:#c9b8e6;font-size:clamp(12px,3vw,15px);letter-spacing:3px;margin-bottom:32px}
+
+  /* ===================== 第一屏：HERO ===================== */
+  #hero{
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,126,179,.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(142,107,255,.2) 0%, transparent 55%);
+  }
+  .hero .tag{
+    display:inline-block;padding:8px 22px;border-radius:30px;
+    background:rgba(255,216,107,.12);border:1px solid rgba(255,216,107,.4);
+    color:var(--gold);font-size:13px;letter-spacing:5px;margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(48px,14vw,110px);font-weight:900;line-height:1.05;text-align:center;
+    background:linear-gradient(135deg,#fff 0%,var(--gold) 35%,var(--pink) 70%,var(--purple) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 40px rgba(255,158,60,.5));
+  }
+  .hero h1 .name{
+    display:inline-block;padding:0 14px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-2),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 30px rgba(255,154,60,.7));
+    animation:nameShine 3s ease-in-out infinite alternate;
+  }
+  @keyframes nameShine{
+    0%{filter:drop-shadow(0 0 20px rgba(255,154,60,.4))}
+    100%{filter:drop-shadow(0 0 45px rgba(255,94,154,.8))}
+  }
+  .hero .sub{
+    margin-top:20px;font-size:clamp(16px,4.5vw,22px);color:#e0d0ff;
+    letter-spacing:3px;text-align:center;line-height:1.7;
+  }
+  .hero .date{
+    margin-top:14px;font-size:13px;color:#8a7aab;letter-spacing:4px;
+  }
+  .scroll-tip{
+    position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+    color:var(--gold);font-size:12px;letter-spacing:4px;opacity:.8;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-tip .arrow{
+    width:20px;height:20px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+    transform:rotate(45deg);animation:arrowDown 1.6s ease-in-out infinite;
+  }
+  @keyframes arrowDown{
+    0%{opacity:0;transform:translateY(-10px) rotate(45deg)}
+    50%{opacity:1}
+    100%{opacity:0;transform:translateY(10px) rotate(45deg)}
+  }
+
+  /* ===================== 第二屏：群主风采 ===================== */
+  #avatarSection{
+    background:
+      radial-gradient(ellipse at 50% 10%, rgba(255,216,107,.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(255,126,179,.12) 0%, transparent 50%);
+  }
+  .avatar-wrap{
+    width:240px;height:240px;position:relative;margin:20px auto 26px;
+    animation:avatarFloat 4s ease-in-out infinite;
+  }
+  @keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  /* 多圈光环 */
+  .halo{position:absolute;inset:-20px;border-radius:50%;pointer-events:none}
+  .halo.h1{
+    background:conic-gradient(from 0deg,var(--gold),var(--pink),var(--purple),var(--cyan),var(--gold));
+    filter:blur(2px);opacity:.45;animation:spin 8s linear infinite;
+  }
+  .halo.h2{
+    inset:-32px;border:1px dashed rgba(255,216,107,.4);animation:spin 14s linear infinite reverse;
+  }
+  .halo.h3{
+    inset:-50px;border:1px dotted rgba(255,126,179,.35);animation:spin 20s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar-box{
+    position:absolute;inset:0;border-radius:50%;overflow:hidden;
+    border:4px solid var(--gold);
+    box-shadow:0 0 0 6px rgba(255,126,179,.35),0 0 60px rgba(255,154,60,.55),0 15px 40px rgba(0,0,0,.4);
+    background:linear-gradient(135deg,#fff8e6,#ffe0f0);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .avatar-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar-box .avatar-fallback{
+    width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#fff8e6,#ffe0f0);position:relative;
+  }
+  .avatar-box .avatar-fallback .cute-body{
+    width:130px;height:130px;border-radius:50%;
+    background:linear-gradient(180deg,#fff 0%,#f5f0ff 100%);
+    position:relative;box-shadow:inset 0 -8px 20px rgba(0,0,0,.06);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .avatar-box .avatar-fallback .cute-body::before{
+    content:"";position:absolute;bottom:-4px;left:10%;right:10%;height:18px;
+    background:radial-gradient(ellipse at center,#fff 0%,#f5f0ff 60%,transparent 100%);
+    border-radius:50%;
+  }
+  .avatar-box .avatar-fallback .eye{
+    position:absolute;width:14px;height:18px;border-radius:50%;
+    background:#2a1a4e;top:42%;
+  }
+  .avatar-box .avatar-fallback .eye.l{left:32%}
+  .avatar-box .avatar-fallback .eye.r{right:32%}
+  .avatar-box .avatar-fallback .eye::after{
+    content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;
+    background:#fff;border-radius:50%;
+  }
+  .avatar-box .avatar-fallback .cheek{
+    position:absolute;width:16px;height:10px;border-radius:50%;
+    background:rgba(255,150,180,.6);top:52%;
+  }
+  .avatar-box .avatar-fallback .cheek.l{left:24%}
+  .avatar-box .avatar-fallback .cheek.r{right:24%}
+  .avatar-box .avatar-fallback .smile{
+    position:absolute;width:30px;height:14px;border-radius:0 0 30px 30px;
+    border:2.5px solid #2a1a4e;border-top:none;
+    top:56%;
+  }
+  .avatar-box .avatar-fallback .mini-crown{
+    position:absolute;top:-2px;left:50%;transform:translateX(-50%);
+    font-size:28px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));
+  }
+  .avatar-box .avatar-fallback .sword{
+    position:absolute;bottom:-4px;right:-8px;
+    font-size:24px;transform:rotate(20deg);
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));
+  }
+  .avatar-box .avatar-fallback .cute-label{
+    position:absolute;bottom:14px;font-size:11px;font-weight:800;
+    background:linear-gradient(135deg,var(--gold),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    letter-spacing:2px;
+  }
+  .crown{
+    position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(-6deg);
+    font-size:42px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));
+    animation:crownTilt 3s ease-in-out infinite alternate;
+  }
+  @keyframes crownTilt{to{transform:translateX(-50%) rotate(6deg) translateY(-3px)}}
+  .stars-around span{
+    position:absolute;font-size:20px;opacity:0;
+    animation:starPop 2.5s ease-in-out infinite;
+  }
+  .stars-around span:nth-child(1){left:-30px;top:30%;color:var(--gold);animation-delay:.1s}
+  .stars-around span:nth-child(2){right:-30px;top:20%;color:var(--pink);animation-delay:.5s}
+  .stars-around span:nth-child(3){left:-20px;bottom:18%;color:var(--cyan);animation-delay:.9s}
+  .stars-around span:nth-child(4){right:-20px;bottom:28%;color:var(--purple);animation-delay:1.3s}
+  .stars-around span:nth-child(5){left:10%;top:-25px;color:var(--gold);animation-delay:1.7s}
+  .stars-around span:nth-child(6){right:10%;top:-15px;color:var(--pink);animation-delay:2.1s}
+  @keyframes starPop{
+    0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}
+    50%{opacity:1;transform:scale(1.3) rotate(180deg)}
+  }
+  .avatar-title{
+    text-align:center;font-size:clamp(20px,5vw,28px);color:#fff;
+    font-weight:700;letter-spacing:3px;margin-top:10px;
+  }
+  .avatar-titles{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 10px 0;
+  }
+  .avatar-titles span{
+    padding:6px 16px;border-radius:30px;font-size:12px;letter-spacing:2px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,216,107,.35);
+    color:var(--gold);
+  }
+  .avatar-titles span.p{background:rgba(255,126,179,.1);border-color:rgba(255,126,179,.45);color:var(--pink)}
+  .avatar-titles span.c{background:rgba(91,231,255,.1);border-color:rgba(91,231,255,.45);color:var(--cyan)}
+  .avatar-titles span.u{background:rgba(142,107,255,.1);border-color:rgba(142,107,255,.45);color:#b89aff}
+
+  .long-letter{
+    max-width:640px;margin:10px auto 0;padding:30px 28px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid rgba(255,216,107,.22);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .long-letter p{
+    font-size:clamp(14px,3.8vw,16px);line-height:2;color:#fff5e6;margin-bottom:14px;
+    text-indent:2em;
+  }
+  .long-letter .sign{
+    text-align:right;color:var(--gold);letter-spacing:2px;margin-top:20px;font-size:14px;
+  }
+
+  /* ===================== 第三屏：蛋糕 ===================== */
+  #cakeSection{
+    background:
+      radial-gradient(ellipse at 30% 80%, rgba(255,126,179,.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,216,107,.15) 0%, transparent 55%);
+  }
+  .cake-wrap{
+    position:relative;margin:10px auto 28px;padding:20px;
+  }
+  /* 真实蛋糕图片容器 */
+  .cake-photo{
+    width:min(90vw,460px);aspect-ratio:1;border-radius:32px;margin:0 auto;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#2d1b4e,#1a0b2e);
+    border:2px solid rgba(255,216,107,.4);
+    box-shadow:0 20px 60px rgba(255,94,154,.25),0 0 0 6px rgba(255,216,107,.08);
+  }
+  .cake-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .cake-photo .cake-fallback{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(120px,30vw,180px);
+    background:radial-gradient(circle at 50% 30%,rgba(255,216,107,.2),transparent 60%);
+    animation:cakeBounce 3s ease-in-out infinite;
+  }
+  @keyframes cakeBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  /* 叠加蜡烛 */
+  .candles-overlay{
+    position:absolute;left:0;right:0;top:18%;z-index:3;
+    display:flex;justify-content:center;gap:14px;pointer-events:none;
+  }
+  .candle{
+    width:10px;height:42px;border-radius:3px 3px 0 0;position:relative;
+    background:repeating-linear-gradient(180deg,#fff 0 7px,var(--pink) 7px 14px);
+    box-shadow:0 0 8px rgba(0,0,0,.25);
+  }
+  .candle .flame{
+    position:absolute;left:50%;top:-16px;transform:translateX(-50%);
+    width:16px;height:24px;
+    background:radial-gradient(ellipse at 50% 80%,#fff 0%,var(--gold) 25%,var(--gold-2) 55%,var(--pink) 90%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin:center bottom;
+    animation:flicker .22s ease-in-out infinite alternate;
+    box-shadow:0 0 20px var(--gold-2),0 0 45px rgba(255,154,60,.55);
+  }
+  .candle.out .flame{display:none}
+  @keyframes flicker{
+    0%{transform:translateX(-50%) scale(1) rotate(-4deg);opacity:.95}
+    100%{transform:translateX(-50%) scale(1.1,1.15) rotate(4deg);opacity:1}
+  }
+  .cake-hint{
+    margin-top:22px;text-align:center;font-size:15px;color:var(--gold);letter-spacing:3px;
+    animation:tapGlow 2.2s ease-in-out infinite;
+  }
+  .cake-hint.done{color:#bfaee8;animation:none}
+
+  /* ===================== 第四屏：祝福便利贴墙 ===================== */
+  #wishesSection{
+    background:
+      radial-gradient(ellipse at 10% 20%, rgba(91,231,255,.13) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(142,107,255,.18) 0%, transparent 50%);
+  }
+  .sticky-wall{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;
+    max-width:900px;margin:0 auto;width:100%;
+  }
+  .sticky{
+    padding:20px 16px 18px;position:relative;cursor:default;
+    transform:rotate(var(--rot,-2deg));
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  .sticky:hover{transform:rotate(0) scale(1.05) translateY(-6px);z-index:3;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  .sticky::after{
+    content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+    width:60px;height:18px;border-radius:4px;opacity:.55;
+    background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.4),rgba(255,255,255,.1));
+  }
+  .sticky.yellow{background:linear-gradient(135deg,#fff3b0,#ffe47a);color:#6b4800}
+  .sticky.pink{background:linear-gradient(135deg,#ffd1e3,#ffa9c7);color:#7a1948}
+  .sticky.blue{background:linear-gradient(135deg,#cfe9ff,#9bceff);color:#123b6b}
+  .sticky.green{background:linear-gradient(135deg,#d8ffc4,#a3e07e);color:#2c5a0c}
+  .sticky.purple{background:linear-gradient(135deg,#e0c9ff,#bf9aff);color:#401c7a}
+  .sticky p{font-size:14px;line-height:1.75;margin-bottom:10px;font-weight:500}
+  .sticky .from{font-size:12px;letter-spacing:1px;opacity:.7;text-align:right;font-weight:600}
+
+  /* ===================== 第五屏：签名墙 ===================== */
+  #signSection{
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(255,216,107,.1) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 90%, rgba(255,94,154,.12) 0%, transparent 50%);
+  }
+  .sign-wall{
+    display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:900px;margin:0 auto;
+    padding:10px;
+  }
+  .sign-chip{
+    display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:50px;
+    background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+    border:1px solid rgba(255,216,107,.25);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:transform .3s,box-shadow .3s;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .sign-chip:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 28px rgba(255,154,60,.3)}
+  .sign-chip .chip-avatar{
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:#fff;font-size:16px;flex-shrink:0;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);
+  }
+  .sign-chip .chip-name{font-size:14px;letter-spacing:1px;color:#fff5e6;font-weight:500}
+  .sign-add{
+    padding:14px 24px;border-radius:50px;border:2px dashed rgba(255,216,107,.5);
+    background:rgba(255,216,107,.05);color:var(--gold);
+    font-size:14px;letter-spacing:2px;cursor:pointer;margin-top:22px;
+    transition:all .3s;
+  }
+  .sign-add:hover{background:rgba(255,216,107,.15);transform:scale(1.05)}
+
+  /* ===================== 第六屏：互动乐园 ===================== */
+  #funSection{
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(255,126,179,.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 80%, rgba(91,231,255,.18) 0%, transparent 55%);
+  }
+  .fun-panel{
+    max-width:780px;width:100%;padding:30px 22px;border-radius:24px;
+    background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid rgba(255,216,107,.22);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
+  .fun-panel h3{
+    text-align:center;color:var(--gold);font-size:18px;letter-spacing:4px;margin-bottom:22px;
+  }
+  .fun-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+  .btn{
+    padding:16px 14px;border-radius:18px;border:none;cursor:pointer;
+    font-size:14px;letter-spacing:2px;font-weight:700;color:#fff;
+    transition:all .3s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+  }
+  .btn .emoji{font-size:30px;letter-spacing:0}
+  .btn-fw{background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 8px 22px rgba(255,94,154,.45)}
+  .btn-gift{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#3d1a00;box-shadow:0 8px 22px rgba(255,154,60,.45)}
+  .btn-wish{background:linear-gradient(135deg,var(--cyan),var(--purple-2));box-shadow:0 8px 22px rgba(91,231,255,.35)}
+  .btn-confetti{background:linear-gradient(135deg,var(--green),var(--cyan));color:#0a3d3a;box-shadow:0 8px 22px rgba(154,255,142,.4)}
+  .btn-blow{background:linear-gradient(135deg,var(--red),var(--pink-2));box-shadow:0 8px 22px rgba(255,107,107,.45)}
+  .btn-music{background:linear-gradient(135deg,var(--purple-2),var(--cyan));box-shadow:0 8px 22px rgba(142,107,255,.4)}
+  .btn:hover{transform:translateY(-5px) scale(1.04);filter:brightness(1.12)}
+  .btn:active{transform:translateY(0) scale(.98)}
+
+  .fun-tip{
+    text-align:center;margin-top:22px;color:#c9b8e6;font-size:12px;letter-spacing:2px;line-height:1.8;
+  }
+
+  /* 礼物雨 */
+  #giftRain{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+  .gift-item{
+    position:absolute;top:-60px;font-size:34px;
+    animation:giftFall linear forwards;
+  }
+  @keyframes giftFall{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    10%{opacity:1}
+    90%{opacity:1}
+    100%{transform:translateY(110vh) rotate(540deg);opacity:0}
+  }
+
+  /* ===================== 第七屏：相册墙 ===================== */
+  #gallerySection{
+    background:
+      radial-gradient(ellipse at 50% 10%, rgba(142,107,255,.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(255,216,107,.14) 0%, transparent 50%);
+  }
+  .gallery{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;
+    max-width:960px;width:100%;margin:0 auto;
+  }
+  .photo-frame{
+    aspect-ratio:1;background:rgba(255,255,255,.04);
+    border:2px solid rgba(255,216,107,.3);border-radius:16px;overflow:hidden;
+    padding:10px;padding-bottom:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    position:relative;transition:transform .4s;
+  }
+  .photo-frame:nth-child(odd){transform:rotate(-2deg)}
+  .photo-frame:nth-child(even){transform:rotate(2deg)}
+  .photo-frame:hover{transform:rotate(0) scale(1.05) translateY(-5px);z-index:3}
+  .photo-frame .inner{
+    width:100%;height:calc(100% - 30px);border-radius:8px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#2d1b4e,#1a0b2e);
+  }
+  .photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-frame .ph-fallback{
+    font-size:60px;
+    filter:drop-shadow(0 0 15px rgba(255,216,107,.4));
+  }
+  .photo-frame .caption{
+    position:absolute;bottom:10px;left:0;right:0;text-align:center;
+    font-size:12px;letter-spacing:2px;color:var(--gold);
+  }
+
+  /* ===================== 第八屏：结尾告白 ===================== */
+  #endSection{
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(255,216,107,.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(255,126,179,.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 20%, rgba(91,231,255,.2) 0%, transparent 55%);
+  }
+  .big-wish{
+    text-align:center;max-width:760px;margin:0 auto;padding:40px 24px;
+  }
+  .big-wish .main{
+    font-size:clamp(24px,6vw,40px);line-height:1.7;font-weight:700;letter-spacing:2px;
+    background:linear-gradient(135deg,#fff,var(--gold),var(--pink),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 30px rgba(255,158,60,.35));
+  }
+  .big-wish .sub{
+    margin-top:28px;font-size:clamp(14px,4vw,18px);color:#e0d0ff;line-height:2;letter-spacing:1px;
+  }
+  .big-wish .final-name{
+    margin-top:40px;font-size:clamp(28px,8vw,56px);font-weight:900;letter-spacing:10px;
+    background:linear-gradient(135deg,var(--gold),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 30px rgba(255,154,60,.55));
+  }
+  footer{
+    text-align:center;padding:40px 16px 30px;color:#8a7aab;font-size:12px;letter-spacing:2px;line-height:2;
+    border-top:1px solid rgba(255,255,255,.06);margin-top:30px;
+  }
+  footer .heart{color:var(--pink);font-size:16px}
+
+  /* ===== 弹窗 ===== */
+  .modal{
+    position:fixed;inset:0;z-index:600;display:none;
+    align-items:center;justify-content:center;padding:18px;
+    background:rgba(15,5,36,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .modal.show{display:flex;animation:fadeIn .4s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-box{
+    width:100%;max-width:440px;padding:32px 24px 26px;border-radius:24px;text-align:center;
+    background:linear-gradient(160deg,#2d1b4e,#1a0b2e);
+    border:1px solid rgba(255,216,107,.35);
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+    animation:popIn .5s cubic-bezier(.2,.9,.3,1.3);
+  }
+  @keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-box h3{
+    font-size:22px;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--gold),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .modal-box p{color:#c9b8e6;font-size:14px;line-height:1.8;margin-bottom:18px}
+  .modal-box input,.modal-box textarea{
+    width:100%;padding:12px 14px;border-radius:12px;margin-bottom:12px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+    color:#fff;font-size:14px;font-family:inherit;outline:none;
+  }
+  .modal-box input:focus,.modal-box textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,216,107,.15)}
+  .modal-box textarea{min-height:80px;resize:vertical}
+  .modal-box .row{display:flex;gap:10px;margin-top:16px}
+  .modal-box .row button{flex:1;padding:11px;border-radius:30px;border:none;cursor:pointer;font-size:14px;letter-spacing:2px;font-weight:600}
+  .btn-confirm{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#3d1a00}
+  .btn-cancel{background:rgba(255,255,255,.08);color:#c9b8e6;border:1px solid rgba(255,255,255,.15)!important}
+
+  /* 浮动气球 */
+  .balloons{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+  .balloon{
+    position:absolute;bottom:-140px;width:42px;height:54px;border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+    animation:rise linear infinite;
+  }
+  .balloon::after{
+    content:"";position:absolute;bottom:-36px;left:50%;width:1px;height:36px;
+    background:rgba(255,255,255,.28);
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    10%{opacity:.8}
+    90%{opacity:.8}
+    100%{transform:translateY(-110vh) translateX(50px);opacity:0}
+  }
+
+  /* 图片替换提示 */
+  .hint-tag{
+    display:inline-block;margin:12px auto 0;padding:4px 14px;border-radius:20px;
+    background:rgba(91,231,255,.1);border:1px dashed rgba(91,231,255,.5);
+    color:var(--cyan);font-size:11px;letter-spacing:1px;text-align:center;
+  }
+
+  /* 移动端 */
+  @media (max-width:520px){
+    .avatar-wrap{width:200px;height:200px}
+    section{padding:50px 14px 70px}
+    .sticky-wall{grid-template-columns:1fr 1fr}
+    .sticky{padding:16px 12px 14px}
+    .sticky p{font-size:13px}
+    .fun-btns{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="confetti"></canvas>
+<canvas id="fireworks"></canvas>
+<div class="balloons" id="balloons"></div>
+<div id="giftRain"></div>
+
+<!-- 入场遮罩 -->
+<div id="entry">
+  <div class="gift">
+    <div class="ribbonL"></div><div class="ribbonR"></div>
+    <div class="bow"></div>
+  </div>
+  <h1>有一份生日惊喜</h1>
+  <p>来自微信群 · 全体群友共同制作</p>
+  <p>送给最可爱的群主 —— 烧猫</p>
+  <div class="tap">点 击 拆 开</div>
+</div>
+
+<main>
+
+<!-- ===== 1. HERO ===== -->
+<section id="hero" class="reveal hero">
+  <span class="tag">HAPPY&nbsp;&nbsp;BIRTHDAY</span>
+  <h1><span class="name">烧猫</span><br>生日快乐</h1>
+  <div class="sub">致我们最温暖、最有魅力的群主大人<br>今天，把最好的一切都给你</div>
+  <div class="date" id="todayDate"></div>
+  <div class="scroll-tip">
+    往下滑 开启惊喜
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ===== 2. 群主风采 ===== -->
+<section id="avatarSection">
+  <div class="sec-deco">群 主 风 采</div>
+  <h2 class="sec-title">今天，你是主角</h2>
+  <p class="sec-sub">我们眼中，最最最可爱的群主</p>
+
+  <div class="avatar-wrap">
+    <div class="halo h3"></div>
+    <div class="halo h2"></div>
+    <div class="halo h1"></div>
+    <div class="crown">👑</div>
+    <div class="avatar-box">
+      <!-- 把群主头像保存为 avatar.jpg 放到同目录即可自动替换 -->
+      <img src="avatar.jpg" alt="群主 烧猫" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="avatar-fallback" style="display:none">
+        <div class="cute-body">
+          <div class="mini-crown">👑</div>
+          <div class="eye l"></div>
+          <div class="eye r"></div>
+          <div class="cheek l"></div>
+          <div class="cheek r"></div>
+          <div class="smile"></div>
+          <div class="sword">⚔️</div>
+        </div>
+        <div class="cute-label">烧 猫 ♚</div>
+      </div>
+    </div>
+    <div class="stars-around">
+      <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>★</span><span>☆</span>
+    </div>
+  </div>
+  <div class="avatar-title">烧猫 · 群主大人</div>
+  <div class="avatar-titles">
+    <span>群的灵魂人物</span>
+    <span class="p">最有魅力的人</span>
+    <span class="c">气氛担当</span>
+    <span class="u">深夜陪聊王</span>
+    <span>温暖小太阳</span>
+    <span class="p">最受欢迎的群主</span>
+  </div>
+
+  <div class="long-letter" style="margin-top:40px">
+    <p>烧猫，谢谢你在这么久的日子里，守着这个群。它从来不是一个冷冰冰的聊天框，它是我们的小天地、小江湖、小茶馆。</p>
+    <p>有人半夜睡不着，打开群，看到你还在，就安心了；有人白天被生活狠狠按在地上摩擦，到群里吐两句槽，看到你几句话开解，又能笑着继续。</p>
+    <p>我们这群人，性格不一样、生活节奏不一样、工作学习的城市也不一样，但有一件事是一样的——我们都很感谢，群主是你。</p>
+    <p>今天，你生日。</p>
+    <p>我们凑在一起，做了这一份小小的惊喜页面。没有华丽的文案，只有一颗颗真心。每一个字、每一朵烟花、每一张便利贴，都是我们想对你说的话。</p>
+    <p>生日快乐，烧猫。</p>
+    <p>这一岁，愿你想要的都得到，想放的都放下，想见的人都在路上，想追的梦都在靠近。</p>
+    <div class="sign">—— 爱你的全体群友 敬上</div>
+  </div>
+</section>
+
+<!-- ===== 3. 蛋糕 ===== -->
+<section id="cakeSection">
+  <div class="sec-deco">蛋 糕 时 光</div>
+  <h2 class="sec-title">许个愿吧，烧猫</h2>
+  <p class="sec-sub">闭上眼，对着蛋糕，说一个秘密的愿望</p>
+
+  <div class="cake-wrap" id="cakeWrap">
+    <div class="cake-photo">
+      <!-- 把蛋糕照片保存为 cake.jpg 放到同目录即可自动替换 -->
+      <img src="cake.jpg" alt="生日蛋糕" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="cake-fallback">🎂</div>
+      <div class="candles-overlay" id="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cake-hint" id="cakeHint">点 击 蛋 糕 · 吹 灭 六 支 蜡 烛 · 许 个 愿</div>
+  <div class="hint-tag">小贴士：把蛋糕照片保存为 cake.jpg 放到同目录，即可替换上面的占位图</div>
+</section>
+
+<!-- ===== 4. 便利贴祝福墙 ===== -->
+<section id="wishesSection">
+  <div class="sec-deco">祝 福 便 利 贴</div>
+  <h2 class="sec-title">大家的真心话</h2>
+  <p class="sec-sub">每一张小纸条，都是一个人对着屏幕认真写下的</p>
+
+  <div class="sticky-wall" id="stickyWall"></div>
+</section>
+
+<!-- ===== 5. 签名墙 ===== -->
+<section id="signSection">
+  <div class="sec-deco">全 体 签 名 墙</div>
+  <h2 class="sec-title">我们都在</h2>
+  <p class="sec-sub">点一下按钮，把你的名字也加上，一起送给烧猫</p>
+
+  <div class="sign-wall" id="signWall">
+    <div class="sign-chip"><div class="chip-avatar" style="background:linear-gradient(135deg,#ffd86b,#ff9a3c)">烧</div><div class="chip-name">群主 · 烧猫</div></div>
+    <div class="sign-chip"><div class="chip-avatar" style="background:linear-gradient(135deg,#ff7eb3,#ff5e9a)">全</div><div class="chip-name">—— 全体群友</div></div>
+  </div>
+  <button class="sign-add" id="signAdd">＋ 我也要签名，一起送给烧猫</button>
+</section>
+
+<!-- ===== 6. 互动乐园 ===== -->
+<section id="funSection">
+  <div class="sec-deco">互 动 乐 园</div>
+  <h2 class="sec-title">和烧猫一起热闹一下</h2>
+  <p class="sec-sub">每点一下，就是一个真心的祝福</p>
+
+  <div class="fun-panel">
+    <h3>✦ 点 击 下 面 的 按 钮 · 为 烧 猫 庆 祝 ✦</h3>
+    <div class="fun-btns">
+      <button class="btn btn-fw" id="btnFirework"><span class="emoji">🎆</span>放一朵烟花</button>
+      <button class="btn btn-gift" id="btnGift"><span class="emoji">🎁</span>礼物雨</button>
+      <button class="btn btn-wish" id="btnWish"><span class="emoji">✨</span>许个愿望</button>
+      <button class="btn btn-confetti" id="btnConfetti"><span class="emoji">🎊</span>撒彩带</button>
+      <button class="btn btn-blow" id="btnBlow"><span class="emoji">🕯️</span>去吹蜡烛</button>
+      <button class="btn btn-music" id="btnMusic"><span class="emoji">🎵</span>音乐开</button>
+    </div>
+    <div class="fun-tip">
+      ✦ 小贴士：屏幕空白处任意点击，也能在那个位置放一朵烟花 ✦<br>
+      ✦ 吹蜡烛需要滑到上面的蛋糕区，点击蛋糕即可 ✦
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. 照片墙 ===== -->
+<section id="gallerySection">
+  <div class="sec-deco">相 册 回 忆</div>
+  <h2 class="sec-title">美好的瞬间</h2>
+  <p class="sec-sub">群里那些被记住的时刻，都值得被纪念</p>
+
+  <div class="gallery">
+    <div class="photo-frame">
+      <div class="inner">
+        <img src="p1.jpg" alt="照片1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="ph-fallback">🎉</div>
+      </div>
+      <div class="caption">群里的快乐时光</div>
+    </div>
+    <div class="photo-frame">
+      <div class="inner">
+        <img src="p2.jpg" alt="照片2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="ph-fallback">💬</div>
+      </div>
+      <div class="caption">深夜聊天时刻</div>
+    </div>
+    <div class="photo-frame">
+      <div class="inner">
+        <img src="p3.jpg" alt="照片3" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="ph-fallback">🐱</div>
+      </div>
+      <div class="caption">群主最爱的猫猫</div>
+    </div>
+    <div class="photo-frame">
+      <div class="inner">
+        <img src="p4.jpg" alt="照片4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="ph-fallback">🌟</div>
+      </div>
+      <div class="caption">被祝福的一天</div>
+    </div>
+    <div class="photo-frame">
+      <div class="inner">
+        <img src="p5.jpg" alt="照片5" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="ph-fallback">🍰</div>
+      </div>
+      <div class="caption">每年的今天</div>
+    </div>
+    <div class="photo-frame">
+      <div class="inner">
+        <img src="p6.jpg" alt="照片6" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="ph-fallback">👭</div>
+      </div>
+      <div class="caption">我们都在一起</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. 结尾告白 ===== -->
+<section id="endSection">
+  <div class="big-wish">
+    <div class="main">
+      愿你往后的每一天，<br>
+      眼里有光，心里有爱，<br>
+      身边有人，卡里有余。
+    </div>
+    <div class="sub">
+      愿你清晨醒来，有喜欢的早餐和喜欢的消息；<br>
+      愿你夜晚归家，有人为你留灯有猫等你回家；<br>
+      愿你所有的烦恼，都像群消息一样——来了又走，不留下一点痕迹；<br>
+      愿你所有的期待，都像今天的我们——整整齐齐，一个都不少。
+    </div>
+    <div class="final-name">烧 猫 · 生 日 快 乐</div>
+  </div>
+  <footer>
+    <span class="heart">♡</span>&nbsp; 微信群全体群友 · 2026 年 8 月 18 日 · 为烧猫点亮今夜 &nbsp;<span class="heart">♡</span><br>
+    此页面由一位群友用心制作 · 送给全世界最好的群主
+  </footer>
+</section>
+
+</main>
+
+<!-- 许愿弹窗 -->
+<div class="modal" id="wishModal">
+  <div class="modal-box">
+    <h3>悄悄许个愿</h3>
+    <p>对着屏幕写下你的心愿<br>它会被这片夜空收下，也会被烧猫收到</p>
+    <textarea id="wishInput" placeholder="比如：愿烧猫新的一岁，万事顺意，平安喜乐……" maxlength="140"></textarea>
+    <div class="row">
+      <button class="btn-cancel" id="wishCancel">取消</button>
+      <button class="btn-confirm" id="wishConfirm">放 飞 愿 望</button>
+    </div>
+  </div>
+</div>
+
+<!-- 签名弹窗 -->
+<div class="modal" id="signModal">
+  <div class="modal-box">
+    <h3>签上你的名字</h3>
+    <p>把你的名字加到签名墙上，让烧猫看到你在</p>
+    <input id="signName" placeholder="你的昵称（2~8个字）" maxlength="8">
+    <div class="row">
+      <button class="btn-cancel" id="signCancel">取消</button>
+      <button class="btn-confirm" id="signConfirm">加 入 签 名</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== 工具 ====== */
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const rand=(a,b)=>Math.random()*(b-a)+a;
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+
+/* ====== 今日日期 ====== */
+(()=>{
+  const d=new Date();
+  const m=d.getMonth()+1,day=d.getDate();
+  $('#todayDate').textContent=`${d.getFullYear()} . ${String(m).padStart(2,'0')} . ${String(day).padStart(2,'0')}`;
+})();
+
+/* ====== 星空 ====== */
+const starCv=$('#stars'),sctx=starCv.getContext('2d');
+let stars=[];
+function resizeStars(){
+  starCv.width=innerWidth;starCv.height=innerHeight;
+  const n=Math.floor(innerWidth*innerHeight/7000);
+  stars=Array.from({length:n},()=>({
+    x:Math.random()*starCv.width,y:Math.random()*starCv.height,
+    r:Math.random()*1.6+.2,a:Math.random(),s:rand(.005,.022),
+    c:pick(['#fff','#ffe9b6','#cfe9ff','#ffd1e3','#d9c9f5'])
+  }));
+}
+function drawStars(){
+  sctx.clearRect(0,0,starCv.width,starCv.height);
+  for(const s of stars){
+    s.a+=s.s;s.a>1&&(s.s=-Math.abs(s.s));s.a<0&&(s.s=Math.abs(s.s));
+    sctx.globalAlpha=Math.max(0,s.a);
+    sctx.fillStyle=s.c;
+    sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,7);sctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+resizeStars();drawStars();
+
+/* ====== 烟花 ====== */
+const fwCv=$('#fireworks'),fctx=fwCv.getContext('2d');
+function resizeFW(){fwCv.width=innerWidth;fwCv.height=innerHeight}
+resizeFW();
+let fwParts=[];
+function launchFW(x,y){
+  x=x||rand(innerWidth*.15,innerWidth*.85);
+  y=y||rand(innerHeight*.08,innerHeight*.38);
+  const color=pick(['#ffd86b','#ff7eb3','#5be7ff','#8e6bff','#ff5e9a','#9aff8e','#fff','#ffcf8e']);
+  const count=Math.floor(rand(65,105));
+  for(let i=0;i<count;i++){
+    const ang=(Math.PI*2/count)*i+rand(-.05,.05);
+    const sp=rand(2,7);
+    fwParts.push({
+      x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
+      life:1,decay:rand(.008,.018),color,size:rand(1.6,3.2),trail:[]
+    });
+  }
+}
+function drawFW(){
+  fctx.fillStyle='rgba(15,5,36,0.18)';
+  fctx.fillRect(0,0,fwCv.width,fwCv.height);
+  for(let i=fwParts.length-1;i>=0;i--){
+    const p=fwParts[i];
+    p.trail.push({x:p.x,y:p.y});
+    if(p.trail.length>7)p.trail.shift();
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.06;p.vx*=0.99;p.life-=p.decay;
+    if(p.life<=0){fwParts.splice(i,1);continue}
+    p.trail.forEach((t,j)=>{
+      const a=(j/p.trail.length)*p.life;
+      fctx.globalAlpha=a;fctx.fillStyle=p.color;
+      fctx.beginPath();fctx.arc(t.x,t.y,p.size*(j/p.trail.length),0,7);fctx.fill();
+    });
+    fctx.globalAlpha=p.life;fctx.fillStyle=p.color;
+    fctx.beginPath();fctx.arc(p.x,p.y,p.size,0,7);fctx.fill();
+  }
+  fctx.globalAlpha=1;
+  requestAnimationFrame(drawFW);
+}
+drawFW();
+
+/* 空白处点击放烟花 */
+addEventListener('click',e=>{
+  if(e.target.closest('button,textarea,input,.cake-wrap,.cake-photo,.wish-card,.sticky,.modal,#entry,.sign-chip,.photo-frame'))return;
+  launchFW(e.clientX,e.clientY);
+});
+
+/* ====== 彩带 ====== */
+const confCv=$('#confetti'),cctx=confCv.getContext('2d');
+function resizeConfetti(){confCv.width=innerWidth;confCv.height=innerHeight}
+resizeConfetti();
+let conf=[];
+function spawnConfetti(n){
+  for(let i=0;i<n;i++){
+    conf.push({
+      x:rand(0,confCv.width),y:-20,
+      w:rand(6,12),h:rand(10,18),
+      vy:rand(2,5.5),vx:rand(-1.6,1.6),
+      rot:rand(0,Math.PI*2),vr:rand(-.22,.22),
+      color:pick(['#ffd86b','#ff7eb3','#5be7ff','#8e6bff','#ff5e9a','#9aff8e','#ff6b6b']),
+    });
+  }
+}
+function drawConf(){
+  cctx.clearRect(0,0,confCv.width,confCv.height);
+  for(let i=conf.length-1;i>=0;i--){
+    const c=conf[i];
+    c.x+=c.vx;c.y+=c.vy;c.rot+=c.vr;
+    if(c.y>confCv.height+30){conf.splice(i,1);continue}
+    cctx.save();cctx.translate(c.x,c.y);cctx.rotate(c.rot);
+    cctx.fillStyle=c.color;cctx.globalAlpha=.88;
+    cctx.fillRect(-c.w/2,-c.h/2,c.w,c.h);
+    cctx.restore();
+  }
+  cctx.globalAlpha=1;
+  requestAnimationFrame(drawConf);
+}
+drawConf();
+
+/* ====== 浮动气球 ====== */
+(()=>{
+  const box=$('#balloons');
+  const colors=['#ff7eb3','#ffd86b','#5be7ff','#8e6bff','#ff5e9a','#9aff8e','#ff6b6b'];
+  for(let i=0;i<12;i++){
+    const b=document.createElement('div');
+    b.className='balloon';
+    b.style.left=rand(0,100)+'%';
+    b.style.background=`radial-gradient(circle at 30% 30%, #ffffffaa, ${colors[i%colors.length]})`;
+    b.style.animationDuration=rand(12,24)+'s';
+    b.style.animationDelay=rand(0,18)+'s';
+    b.style.transform=`scale(${rand(.6,1.3)})`;
+    box.appendChild(b);
+  }
+})();
+
+/* ====== 礼物雨 ====== */
+function giftRain(n=40){
+  const box=$('#giftRain');
+  const emojis=['🎁','🎀','💝','🎈','🍰','🧁','🍭','🍩','🌸','⭐','💖','🎊','🎉'];
+  for(let i=0;i<n;i++){
+    const g=document.createElement('div');
+    g.className='gift-item';
+    g.textContent=pick(emojis);
+    g.style.left=rand(0,100)+'%';
+    g.style.fontSize=rand(22,46)+'px';
+    g.style.animationDuration=rand(3.5,6.5)+'s';
+    g.style.animationDelay=rand(0,2)+'s';
+    box.appendChild(g);
+    setTimeout(()=>g.remove(),8500);
+  }
+}
+
+/* ====== 祝福语便利贴 ====== */
+const wishes=[
+  {c:'yellow',text:'群主大大，认识你之后才知道，原来真的有人能把"群主"这两个字活成人见人爱的小太阳。今天是你生日，愿你被全世界温柔以待。',from:'—— 全体群友'},
+  {c:'pink',text:'烧猫，谢谢你把这群人凑到一起。平日里我们聊天、说笑、深夜互相安慰，这些不起眼的日常，加起来就是满满的幸福。今天我们整整齐齐：生日快乐。',from:'—— 全体群友'},
+  {c:'blue',text:'愿你年年有今日，岁岁有今朝。钱包鼓鼓，烦恼空空，身边的人一个比一个爱你，路边的小猫看见你都主动呼噜。',from:'—— 全体群友'},
+  {c:'green',text:'今天你是全世界最大的人。红绿灯看见你都变绿，WiFi看见你都满格，外卖小哥看见你都多加一包料。生日快乐啊烧猫！',from:'—— 全体群友'},
+  {c:'purple',text:'愿群主眼里有光、心里有爱、卡里有钱。愿你往后的每一天，都像今夜一样被惦记、被点亮、被一群人捧在手心里。',from:'—— 全体群友'},
+  {c:'yellow',text:'烧猫，你不知道吧，群里好多人今天偷偷守到零点，就为了第一时间跟你说生日快乐。你被这么多人惦记着，是你这辈子最划算的事。',from:'—— 守零点小分队 · 全体群友'},
+  {c:'pink',text:'祝你新的一岁：睡得着、起得来、吃得下、笑得出。烦恼像群消息一样多但每个都很短，快乐像我们的聊天记录一样翻不到底。',from:'—— 全体群友'},
+  {c:'blue',text:'群主，你是我见过最有魅力的人，没有之一。你笑一下，群能热闹一整天；你说一句话，能让人记很久很久。生日快乐，愿你魅力永驻。',from:'—— 全体群友'},
+  {c:'green',text:'今天不许工作，不许emo，不许想烦心事。今天你只负责收祝福、收好运、收下我们所有人的真心。生日快乐，烧猫。',from:'—— 全体群友'},
+  {c:'purple',text:'愿你走的路都有人陪你，愿你喝的酒都有人陪你干，愿你想念的人此刻也在想念你。新的一岁，万事胜意，平安喜乐。',from:'—— 全体群友'},
+  {c:'yellow',text:'烧猫，你有没有发现，群里好多人的微信状态，都是你一句话带起来的。你就是我们的小太阳，走到哪，光照到哪。生日快乐。',from:'—— 全体群友'},
+  {c:'pink',text:'愿你想要的都得到，想放的都放下；愿你喜欢的人都喜欢你，不喜欢的人都滚远点。新的一岁，为自己而活，活得精彩。',from:'—— 全体群友'},
+];
+(()=>{
+  const wall=$('#stickyWall');
+  const colors=['yellow','pink','blue','green','purple'];
+  wishes.forEach((w,i)=>{
+    const s=document.createElement('div');
+    s.className='sticky '+w.c;
+    s.style.setProperty('--rot',rand(-5,5)+'deg');
+    s.innerHTML=`<p>${w.text}</p><div class="from">${w.from}</div>`;
+    wall.appendChild(s);
+  });
+})();
+
+/* ====== 蛋糕吹蜡烛 ====== */
+let candlesOut=false;
+$('#cakeWrap').addEventListener('click',()=>{
+  const cs=$('#candles').querySelectorAll('.candle');
+  if(candlesOut){
+    cs.forEach(c=>c.classList.remove('out'));
+    $('#cakeHint').textContent='点 击 蛋 糕 · 吹 灭 六 支 蜡 烛 · 许 个 愿';
+    $('#cakeHint').classList.remove('done');
+    candlesOut=false;
+    return;
+  }
+  cs.forEach((c,i)=>setTimeout(()=>c.classList.add('out'),i*140));
+  $('#cakeHint').textContent='愿 望 已 被 收 下 · 今 晚 一 定 会 实 现 ✦';
+  $('#cakeHint').classList.add('done');
+  candlesOut=true;
+  for(let i=0;i<8;i++)setTimeout(()=>launchFW(),i*220);
+  spawnConfetti(160);
+});
+$('#btnBlow').onclick=()=>{
+  document.getElementById('cakeSection').scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>{
+    if(!candlesOut)$('#cakeWrap').click();
+  },700);
+};
+
+/* ====== 按钮 ====== */
+$('#btnFirework').onclick=()=>{for(let i=0;i<5;i++)setTimeout(()=>launchFW(),i*180);spawnConfetti(40)};
+$('#btnGift').onclick=()=>{giftRain(60);for(let i=0;i<3;i++)setTimeout(()=>giftRain(30),i*700)};
+$('#btnConfetti').onclick=()=>spawnConfetti(200);
+
+/* ====== 许愿弹窗 ====== */
+const wishModal=$('#wishModal');
+$('#btnWish').onclick=()=>{wishModal.classList.add('show');$('#wishInput').focus()};
+$('#wishCancel').onclick=()=>wishModal.classList.remove('show');
+wishModal.onclick=e=>{if(e.target===wishModal)wishModal.classList.remove('show')};
+$('#wishConfirm').onclick=()=>{
+  const v=$('#wishInput').value.trim();
+  wishModal.classList.remove('show');
+  $('#wishInput').value='';
+  for(let i=0;i<6;i++)setTimeout(()=>launchFW(),i*200);
+  spawnConfetti(100);
+  giftRain(30);
+};
+
+/* ====== 签名弹窗 ====== */
+const signModal=$('#signModal');
+const avatarColors=[
+  'linear-gradient(135deg,#ffd86b,#ff9a3c)',
+  'linear-gradient(135deg,#ff7eb3,#ff5e9a)',
+  'linear-gradient(135deg,#5be7ff,#8e6bff)',
+  'linear-gradient(135deg,#9aff8e,#5be7ff)',
+  'linear-gradient(135deg,#8e6bff,#5be7ff)',
+  'linear-gradient(135deg,#ff9a3c,#ff7eb3)',
+  'linear-gradient(135deg,#5be7ff,#9aff8e)',
+  'linear-gradient(135deg,#ff5e9a,#ffd86b)',
+  'linear-gradient(135deg,#b89aff,#5be7ff)',
+  'linear-gradient(135deg,#ff9a3c,#ff6b6b)',
+  'linear-gradient(135deg,#5be7ff,#ff7eb3)',
+  'linear-gradient(135deg,#9aff8e,#ffd86b)',
+];
+$('#signAdd').onclick=()=>{signModal.classList.add('show');$('#signName').focus()};
+$('#signCancel').onclick=()=>signModal.classList.remove('show');
+signModal.onclick=e=>{if(e.target===signModal)signModal.classList.remove('show')};
+$('#signConfirm').onclick=()=>{
+  const n=$('#signName').value.trim();
+  signModal.classList.remove('show');
+  if(!n||n.length<1){$('#signName').value='';return}
+  $('#signName').value='';
+  const chip=document.createElement('div');
+  chip.className='sign-chip';
+  const first=n.charAt(0);
+  chip.innerHTML=`<div class="chip-avatar" style="background:${pick(avatarColors)}">${first}</div><div class="chip-name">${n}</div>`;
+  $('#signWall').appendChild(chip);
+  spawnConfetti(50);
+  giftRain(20);
+  for(let i=0;i<3;i++)setTimeout(()=>launchFW(),i*200);
+};
+
+/* ====== 背景音乐 ====== */
+let audioCtx,musicOn=false,musicTimer=null;
+const NOTE={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.00,A4:440.00,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880.00};
+const melody=[
+  ['C4',0.75],['C4',0.25],['D4',1],['C4',1],['F4',1],['E4',2],
+  ['C4',0.75],['C4',0.25],['D4',1],['C4',1],['G4',1],['F4',2],
+  ['C4',0.75],['C4',0.25],['C5',1],['A4',1],['F4',1],['E4',1],['D4',2],
+  ['B4',0.75],['B4',0.25],['A4',1],['F4',1],['G4',1],['F4',2]
+];
+function playNote(freq,duration,startAt,ctx){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='triangle';o.frequency.value=freq;
+  o.connect(g);g.connect(ctx.destination);
+  g.gain.setValueAtTime(0,startAt);
+  g.gain.linearRampToValueAtTime(0.18,startAt+0.03);
+  g.gain.exponentialRampToValueAtTime(0.001,startAt+duration);
+  o.start(startAt);o.stop(startAt+duration+0.05);
+  const o2=ctx.createOscillator(),g2=ctx.createGain();
+  o2.type='sine';o2.frequency.value=freq*2;
+  o2.connect(g2);g2.connect(ctx.destination);
+  g2.gain.setValueAtTime(0,startAt);
+  g2.gain.linearRampToValueAtTime(0.05,startAt+0.03);
+  g2.gain.exponentialRampToValueAtTime(0.001,startAt+duration);
+  o2.start(startAt);o2.stop(startAt+duration+0.05);
+}
+function playSong(){
+  if(!musicOn)return;
+  const ctx=audioCtx;
+  const bpm=108,beat=60/bpm;
+  let t=ctx.currentTime+0.05;
+  for(const[n,d]of melody){playNote(NOTE[n],d*beat*0.95,t,ctx);t+=d*beat}
+  musicTimer=setTimeout(playSong,(t-ctx.currentTime)*1000+900);
+}
+function startMusic(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  musicOn=true;
+  $('#btnMusic').innerHTML='<span class="emoji">🔇</span>音乐关';
+  playSong();
+}
+function stopMusic(){
+  musicOn=false;
+  if(musicTimer){clearTimeout(musicTimer);musicTimer=null}
+  $('#btnMusic').innerHTML='<span class="emoji">🎵</span>音乐开';
+}
+$('#btnMusic').onclick=()=>{musicOn?stopMusic():startMusic()};
+
+/* ====== 入场启动 ====== */
+const entryEl=$('#entry');
+let entered=false;
+function enterSite(){
+  if(entered)return;
+  entered=true;
+  entryEl.classList.add('gone');
+  try{startMusic();}catch(e){}
+  for(let i=0;i<10;i++)setTimeout(()=>launchFW(),i*180);
+  spawnConfetti(220);
+  giftRain(50);
+}
+entryEl.addEventListener('click',enterSite);
+entryEl.addEventListener('touchend',e=>{e.preventDefault();enterSite();},{passive:false});
+setTimeout(()=>{if(!entered){entered=true;entryEl.classList.add('gone');for(let i=0;i<7;i++)setTimeout(()=>launchFW(),i*220);spawnConfetti(160);}},5000);
+
+/* ====== 滚动揭示 + resize ====== */
+const sections=$$('section');
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('reveal')});
+},{threshold:0.12});
+sections.forEach(s=>io.observe(s));
+
+addEventListener('resize',()=>{
+  resizeStars();resizeFW();resizeConfetti();
+});
+</script>
+</body>
+</html>
